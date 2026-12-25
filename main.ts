@@ -67,6 +67,17 @@ if (!LINE.endsWith("because they reply within a minute.")) {
 if (LINE.indexOf("14 members") > LINE.indexOf("birthday money")) {
   throw new Error("the headcount must precede the birthday-money turn");
 }
+// The joke needs a bot majority, not just bots present: nine of
+// fourteen is a majority, and the guard below keeps any future
+// edit from quietly dropping the bots to a minority.
+const members = 14;
+const bots = 9;
+if (bots * 2 <= members) {
+  throw new Error("the bots must outnumber the humans in the chat");
+}
+if (!LINE.startsWith("In 2030, ")) {
+  throw new Error("the prediction must open on the year");
+}
 // The one visible field title is a fridge-agents line; this
 // entry's deviation is a chat roster with no appliance at all —
 // fail if the appliance motif creeps back in.
